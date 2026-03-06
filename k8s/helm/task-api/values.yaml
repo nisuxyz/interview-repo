@@ -1,0 +1,46 @@
+# Context:
+#   - Docker image: registry.internal/api   (tag: 1.2.0)
+#   - The API listens on port 3000
+#   - Health endpoints: GET /health (liveness), GET /health/ready (readiness)
+#   - The app should be highly available
+#
+
+# (Task 3a): How many replicas for high availability?
+replicaCount: 1
+
+image:
+  # (Task 3a): Container image registry/name and version tag
+  repository: ""
+  tag: ""
+
+service:
+  port: 80
+  targetPort: 3000
+
+resources:
+  requests:
+    # (Task 3a): Reasonable starting CPU/memory for a Node.js API?
+    cpu: ""
+    memory: ""
+  limits:
+    # (Task 3a): CPU/memory ceiling — what happens if memory limit is exceeded?
+    cpu: ""
+    memory: ""
+
+readinessProbe:
+  # (Task 3a): Which health endpoint checks dependency connectivity?
+  path: ""
+  initialDelaySeconds: 5
+  periodSeconds: 10
+
+livenessProbe:
+  # (Task 3a): Which health endpoint checks if the process is alive?
+  path: ""
+  initialDelaySeconds: 10
+  periodSeconds: 15
+
+env:
+  NODE_ENV: "production"
+  KEYCLOAK_ISSUER_URL: "https://auth.company.com/realms/app"
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
